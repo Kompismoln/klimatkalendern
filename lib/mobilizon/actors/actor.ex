@@ -178,7 +178,7 @@ defmodule Mobilizon.Actors.Actor do
     field(:domain, :string, default: nil)
     field(:summary, :string)
     field(:preferred_username, :string)
-    field(:keys, :string)
+    field(:keys, :string, redact: true)
     field(:manually_approves_followers, :boolean, default: false)
     field(:openness, ActorOpenness, default: :moderated)
     field(:visibility, ActorVisibility, default: :private)

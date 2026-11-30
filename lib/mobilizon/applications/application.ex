@@ -13,7 +13,7 @@ defmodule Mobilizon.Applications.Application do
   schema "applications" do
     field(:name, :string)
     field(:client_id, :string)
-    field(:client_secret, :string)
+    field(:client_secret, :string, redact: true)
     field(:redirect_uris, {:array, :string})
     field(:scope, :string)
     field(:website, :string)

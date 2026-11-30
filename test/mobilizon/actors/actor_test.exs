@@ -2,6 +2,21 @@ defmodule Mobilizon.ActorTest do
   use Mobilizon.DataCase
   alias Mobilizon.Actors.Actor
 
+  describe "inspect/1" do
+    test "leaves out the actor's private key, on its own and inside another term" do
+      actor = %Actor{
+        preferred_username: "someone",
+        keys: Mobilizon.Crypto.generate_rsa_2048_private_key()
+      }
+
+      for inspected <- [inspect(actor), inspect(%{author: actor})] do
+        assert inspected =~ "someone"
+        refute inspected =~ "PRIVATE KEY"
+        refute inspected =~ "keys:"
+      end
+    end
+  end
+
   describe "display_name_and_username/1" do
     test "returns correctly if everything is given" do
       assert "hello (@someone@remote.tld)" ==
