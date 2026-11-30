@@ -98,8 +98,12 @@ defmodule Mobilizon.Service.Notifier.Email do
   end
 
   defp can_send_activity?(activity, user, options) do
+    # Names the user and the activity by id: inspecting them whole printed the activity's actors, their keys and the
+    # user's email, kilobytes a line.
     Logger.warning(
-      "Can't check if user #{inspect(user.email)} can be sent an activity (#{inspect(activity)}) (#{inspect(options)})"
+      "Can't check if user #{user.id} can be sent activity #{activity.id} " <>
+        "(#{activity.subject} on #{activity.object_type} #{activity.object_id}), " <>
+        "as its settings are #{inspect(user.settings)} (#{inspect(options)})"
     )
 
     false

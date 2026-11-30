@@ -20,8 +20,8 @@ defmodule Mobilizon.Events.Participant.Metadata do
   @derive Jason.Encoder
   embedded_schema do
     field(:email, :string)
-    field(:confirmation_token, :string)
-    field(:cancellation_token, :string)
+    field(:confirmation_token, :string, redact: true)
+    field(:cancellation_token, :string, redact: true)
     field(:message, :string)
     field(:locale, :string)
     field(:timezone, :string)

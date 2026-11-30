@@ -25,6 +25,22 @@ defmodule Mobilizon.Service.Notifier.EmailTest do
   end
 
   describe "sending email for activities" do
+    test "when the user's settings aren't loaded, it logs who and what by id alone" do
+      %Activity{} = activity = insert(:mobilizon_activity, inserted_at: DateTime.utc_now())
+      %User{} = user = insert(:user)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert {:ok, :skipped} == Email.send(user, activity)
+        end)
+
+      assert log =~ "Can't check if user #{user.id} can be sent activity #{activity.id}"
+      refute log =~ user.email
+      refute log =~ "PRIVATE KEY"
+      assert String.length(log) < 1_000
+      refute_email_sent()
+    end
+
     test "when the user doesn't allow it" do
       %Activity{} = activity = insert(:mobilizon_activity, inserted_at: DateTime.utc_now())
       %User{} = user = insert(:user, activity_settings: [])

@@ -10,7 +10,7 @@ defmodule Mobilizon.Applications.ApplicationToken do
   schema "application_tokens" do
     belongs_to(:user, User)
     belongs_to(:application, Application)
-    field(:authorization_code, :string)
+    field(:authorization_code, :string, redact: true)
     field(:status, ApplicationTokenStatus, default: :pending)
     field(:scope, :string)
 

@@ -22,7 +22,7 @@ defmodule Mobilizon.Events.FeedToken do
 
   @primary_key false
   schema "feed_tokens" do
-    field(:token, Ecto.UUID, primary_key: true)
+    field(:token, Ecto.UUID, primary_key: true, redact: true)
 
     belongs_to(:actor, Actor)
     belongs_to(:user, User)
