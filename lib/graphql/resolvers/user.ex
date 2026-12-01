@@ -85,7 +85,17 @@ defmodule Mobilizon.GraphQL.Resolvers.User do
       {:ok, %{user_and_tokens | user: user}}
     else
       {:error, :user_not_found} ->
+        log_failed_login(context)
         {:error, :user_not_found}
+
+      {:error, :bad_password} ->
+        log_failed_login(context)
+
+        {:error,
+         dgettext(
+           "errors",
+           "Impossible to authenticate, either your email or password are invalid."
+         )}
 
       {:error, :user_pending} ->
         {:error, :user_pending}
@@ -100,6 +110,12 @@ defmodule Mobilizon.GraphQL.Resolvers.User do
            "Impossible to authenticate, either your email or password are invalid."
          )}
     end
+  end
+
+  # For fail2ban, which bans the address: the email tried stays out of the log.
+  @spec log_failed_login(map()) :: :ok
+  defp log_failed_login(context) do
+    Logger.warning("Failed login from #{Map.get(context, :ip)}")
   end
 
   @doc """
