@@ -15,6 +15,7 @@ defmodule Mobilizon.GraphQL.Resolvers.UserTest do
 
   alias Mobilizon.Web.Email
   import Swoosh.X.TestAssertions
+  import ExUnit.CaptureLog
 
   @get_user_query """
   query GetUser($id: ID!) {
@@ -1141,6 +1142,13 @@ defmodule Mobilizon.GraphQL.Resolvers.UserTest do
 
       assert login = res["data"]["login"]
       assert Map.has_key?(login, "accessToken") && not is_nil(login["accessToken"])
+
+      refute capture_log(fn ->
+               AbsintheHelpers.graphql_query(conn,
+                 query: @login_mutation,
+                 variables: %{email: user.email, password: user.password}
+               )
+             end) =~ "Failed login"
     end
 
     test "test login_user/3 with invalid password", %{conn: conn} do
@@ -1158,27 +1166,39 @@ defmodule Mobilizon.GraphQL.Resolvers.UserTest do
           "confirmation_token" => nil
         })
 
-      res =
-        conn
-        |> AbsintheHelpers.graphql_query(
-          query: @login_mutation,
-          variables: %{email: user.email, password: "bad password"}
-        )
+      log =
+        capture_log(fn ->
+          res =
+            conn
+            |> AbsintheHelpers.graphql_query(
+              query: @login_mutation,
+              variables: %{email: user.email, password: "bad password"}
+            )
 
-      assert hd(res["errors"])["message"] ==
-               "Impossible to authenticate, either your email or password are invalid."
+          assert hd(res["errors"])["message"] ==
+                   "Impossible to authenticate, either your email or password are invalid."
+        end)
+
+      assert log =~ "Failed login from 127.0.0.1"
+      refute log =~ user.email
     end
 
     test "test login_user/3 with invalid email", %{conn: conn} do
-      res =
-        conn
-        |> AbsintheHelpers.graphql_query(
-          query: @login_mutation,
-          variables: %{email: "bad email", password: "bad password"}
-        )
+      log =
+        capture_log(fn ->
+          res =
+            conn
+            |> AbsintheHelpers.graphql_query(
+              query: @login_mutation,
+              variables: %{email: "bad email", password: "bad password"}
+            )
 
-      assert hd(res["errors"])["message"] ==
-               "User not found"
+          assert hd(res["errors"])["message"] ==
+                   "User not found"
+        end)
+
+      assert log =~ "Failed login from 127.0.0.1"
+      refute log =~ "bad email"
     end
 
     test "test login_user/3 with unconfirmed user", %{conn: conn} do
