@@ -22,7 +22,6 @@ beamPackages.mixRelease rec {
     pname
     version
     src
-    patches
     ;
 
   nativeBuildInputs = [
@@ -142,18 +141,12 @@ beamPackages.mixRelease rec {
 
   passthru = {
     tests = { inherit (nixosTests) mobilizon; };
-    updateScript =
-      let
-        patchedSource = applyPatches {
-          inherit src patches;
-        };
-      in
-      writeShellScriptBin "update-mobilizon" ''
-        set -euo pipefail
+    updateScript = writeShellScriptBin "update-mobilizon" ''
+      set -euo pipefail
 
-        ${lib.getExe mix2nix} '${patchedSource}/mix.lock' > pkgs/by-name/mo/mobilizon/mix.nix
-        ${lib.getExe nixfmt} pkgs/by-name/mo/mobilizon/mix.nix
-      '';
+      ${lib.getExe mix2nix} '${src}/mix.lock' > pkgs/by-name/mo/mobilizon/mix.nix
+      ${lib.getExe nixfmt} pkgs/by-name/mo/mobilizon/mix.nix
+    '';
     elixirPackage = beamPackages.elixir;
     inherit mixNixDeps;
   };

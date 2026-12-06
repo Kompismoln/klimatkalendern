@@ -50,7 +50,6 @@
             mobilizon-src = {
               pname = "${name}-elixir";
               inherit src version;
-              patches = [ nixpkg/json_polyfill.patch ];
             };
             inherit mobilizon-frontend;
           };
