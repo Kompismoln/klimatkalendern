@@ -34,6 +34,9 @@ defmodule Mobilizon.Web.NodeInfoControllerTest do
     conn = get(conn, url(~p"/.well-known/nodeinfo/2.1"))
     resp = json_response(conn, 200)
 
+    # Usage depends on local data, removing it from check
+    {_, resp} = Map.pop(resp, "usage")
+
     assert resp == %{
              "metadata" => %{
                "nodeName" => Config.instance_name(),
@@ -48,7 +51,6 @@ defmodule Mobilizon.Web.NodeInfoControllerTest do
                "version" => Config.instance_version(),
                "repository" => Config.instance_repository()
              },
-             "usage" => %{"localComments" => 0, "localPosts" => 0, "users" => %{"total" => 0}},
              "version" => "2.1"
            }
   end

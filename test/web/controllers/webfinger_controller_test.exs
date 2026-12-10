@@ -23,19 +23,19 @@ defmodule Mobilizon.Web.WebFingerControllerTest do
     conn = get(conn, "/.well-known/host-meta")
 
     assert response(conn, 200) ==
-             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><XRD xmlns=\"http://docs.oasis-open.org/ns/xri/xrd-1.0\" xmlns:hm=\"http://host-meta.net/ns/1.0\"><hm:Host>mobilizon.test</hm:Host><Link type=\"application/jrd+json\" template=\"#{Endpoint.url()}/.well-known/webfinger?resource={uri}\" rel=\"lrdd\" /></XRD>"
+             ~s(<?xml version="1.0" encoding="UTF-8"?><XRD xmlns="http://docs.oasis-open.org/ns/xri/xrd-1.0" xmlns:hm="http://host-meta.net/ns/1.0"><hm:Host>#{Endpoint.host()}</hm:Host><Link type="application/jrd+json" template="#{Endpoint.url()}/.well-known/webfinger?resource={uri}" rel="lrdd" /></XRD>)
 
     assert {"content-type", "application/xrd+xml; charset=utf-8"} in conn.resp_headers
   end
 
   test "GET /.well-known/webfinger with local actor", %{conn: conn} do
     %Actor{preferred_username: username} = actor = insert(:actor)
-    conn = get(conn, "/.well-known/webfinger?resource=acct:#{username}@mobilizon.test")
+    conn = get(conn, "/.well-known/webfinger?resource=acct:#{username}@" <> Endpoint.host())
     assert json_response(conn, 200) == WebFinger.represent_actor(actor, "JSON")
   end
 
   test "GET /.well-known/webfinger with non existent actor", %{conn: conn} do
-    conn = get(conn, "/.well-known/webfinger?resource=acct:notme@mobilizon.test")
+    conn = get(conn, "/.well-known/webfinger?resource=acct:notme@" <> Endpoint.host())
     assert response(conn, 404) == "Couldn't find user"
   end
 

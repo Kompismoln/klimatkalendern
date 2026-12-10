@@ -191,7 +191,7 @@ defmodule Mobilizon.UploadTest do
       refute File.exists?(file)
 
       assert {:error, :enofile} =
-               Upload.remove("https://mobilizon.test/media/not_existing/definitely.jpg")
+               Upload.remove(Endpoint.url() <> "/media/not_existing/definitely.jpg")
     end
   end
 

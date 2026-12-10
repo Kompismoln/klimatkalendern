@@ -39,6 +39,8 @@ test/fixtures/image_tmp.jpg
 test/fixtures/picture_tmp.png
 test/fixtures/DSCN0010_tmp.jpg
 test/uploads/
+results-undefined.xml
+test-results/.last-run.json
 uploads/*
 release/
 !uploads/.gitkeep
