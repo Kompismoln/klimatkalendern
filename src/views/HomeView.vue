@@ -10,6 +10,7 @@
 
   <!-- Search fields -->
   <short-search></short-search>
+  <popular-searches></popular-searches>
   <!-- Welcome back -->
   <section
     class="container mx-auto"
@@ -169,6 +170,7 @@ import {
 } from "@/utils/location";
 import { useServerProvidedLocation } from "@/composition/apollo/config";
 import ShortSearch from "@/components/Home/ShortSearch.vue";
+import PopularSearches from "@/components/Home/PopularSearches.vue";
 import { CONFIG } from "@/graphql/config";
 import { IConfig } from "@/types/config.model";
 import { useI18n } from "vue-i18n";
