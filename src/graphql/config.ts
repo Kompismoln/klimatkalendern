@@ -236,6 +236,17 @@ export const RULES = gql`
   }
 `;
 
+// ANNOUNCEMENT details are not requested in FullConfig
+// because announcement can be heavy, so keep them in a separate request
+export const ANNOUNCEMENT = gql`
+  query Announcement {
+    config {
+      announcementBody
+      announcementTitle
+    }
+  }
+`;
+
 // PRIVACY details are not requested in FullConfig
 // because they need the locale variable, so keep them in a separate request
 export const PRIVACY = gql`
