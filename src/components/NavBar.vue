@@ -2,7 +2,7 @@
   <nav class="bg-white dark:bg-zinc-900" id="navbar">
     <!-- Uncomment below to show announcement banner -->
     <router-link
-      v-if=announcement
+      v-if="announcement"
       :to="{ name: RouteName.ANNOUNCEMENT }"
       class="block p-1 w-full text-white bg-red-600 text-sm font-bold text-center"
     >
@@ -247,6 +247,7 @@
 </template>
 
 <script lang="ts" setup>
+import { ANNOUNCEMENT } from "@/graphql/config";
 import MobilizonLogo from "@/components/MobilizonLogo.vue";
 import { ICurrentUserRole } from "@/types/enums";
 import { logout } from "../utils/auth";
@@ -275,21 +276,15 @@ import {
   UNREAD_ACTOR_CONVERSATIONS_SUBSCRIPTION,
 } from "@/graphql/user";
 import { ICurrentUser } from "@/types/current-user.model";
-import gql from 'graphql-tag'
+import gql from "graphql-tag";
 
 const announcement = ref<string>("");
-const { onResult: onAnnouncementResult } = useQuery(gql`query AdminSettings {
-    adminSettings {
-      instanceAnnouncementTitle
-    }
-}`);
+const { onResult: onAnnouncementResult } = useQuery(ANNOUNCEMENT);
 
 onAnnouncementResult(async ({ data }) => {
   if (!data) return;
-  announcement.value = data.adminSettings.instanceAnnouncementTitle;
+  announcement.value = data.config.announcementTitle;
 });
-
-
 
 const { currentUser } = useCurrentUserClient();
 const { currentActor } = useCurrentActorClient();

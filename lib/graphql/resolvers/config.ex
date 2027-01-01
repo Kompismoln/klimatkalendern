@@ -176,6 +176,8 @@ defmodule Mobilizon.GraphQL.Resolvers.Config do
         only_groups_can_create_events: Config.only_groups_can_create_events?()
       },
       rules: Config.instance_rules(),
+      announcement_title: Config.instance_announcement_title(),
+      announcement_body: Config.instance_announcement_body(),
       version: Config.instance_version(),
       federating: Config.instance_federating(),
       auth: %{

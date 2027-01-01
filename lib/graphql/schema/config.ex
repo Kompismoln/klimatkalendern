@@ -86,6 +86,8 @@ defmodule Mobilizon.GraphQL.Schema.ConfigType do
     end
 
     field(:rules, :string, description: "The instance's rules")
+    field(:announcement_title, :string, description: "The instance's announcement body")
+    field(:announcement_body, :string, description: "The instance's announcement body")
 
     field(:auth, :auth, description: "The instance auth methods")
     field(:instance_feeds, :instance_feeds, description: "The instance's feed settings")
